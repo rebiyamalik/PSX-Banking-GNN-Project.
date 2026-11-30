@@ -142,7 +142,8 @@ def main():
         if len(fit_idx) < 3:
             continue
         actual, current_x = y[idx], X[idx]
-        mean = np.broadcast_to(y[fit_idx].mean((0, 1), keepdims=True), actual.shape).copy()
+        mean_target = y[fit_idx].mean(axis=(0, 1))
+        mean = np.broadcast_to(mean_target, actual.shape).copy()
         persistence = current_x[:, [0, 1]].copy()
 
         seed = SEED + idx
